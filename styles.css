@@ -268,11 +268,11 @@ background-size: 100% auto;
     border-radius: 16px;
     box-shadow: 0 8px 30px rgba(83, 109, 64, 0.12);
     /* Borde doble característico del contorno de tu dibujo */
-    border: 3px double var(--verde-acuarela);
-    box-sizing: border-box;
-    animation: aparecerSuave 0.8s ease forwards;
-    z-index: 5;
-    margin: 20px auto;
+
+/* border: 3px double var(--verde-acuarela); */
+border: none;
+
+   
 }
 
 @keyframes aparecerSuave {
@@ -654,6 +654,7 @@ background-size: 100% auto;
     text-align: center;
     color: #536d40;
     font-style: italic;
+    font-size: 18px;
 }
 
 
@@ -1831,47 +1832,72 @@ body > .visor-fotos img {
    SOBRE BOTÁNICO ANIMADO - TATIANA & JUAN
    ========================================== */
 
+
 #pantallaSobre {
-    min-height: 100vh;
+    width: 100%;
     min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
+    margin: 0;
     background: #F4F0E7;
-    padding: 12px;
     box-sizing: border-box;
-    perspective: 1200px;
 }
+
+/* CUERPO DEL SOBRE */
 
 #pantallaSobre .sobre-animado {
     position: relative;
     display: block;
-    width: min(94vw, 440px);
-    height: min(88dvh, 760px);
+    width: 100%;
+    max-width: 500px;
+    height: 100dvh;
     padding: 0;
-    border: 1px solid #B8975A;
-    border-radius: 12px;
-    background: #F8F3E9;
-    box-shadow: 0 12px 35px rgba(46, 59, 36, 0.18);
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: #F8F0E1;
     cursor: pointer;
     overflow: hidden;
     isolation: isolate;
+    perspective: 1200px;
     font: inherit;
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Fondo con flores */
+/* FONDO FLORAL */
 
+
+/* FONDO FLORAL */
 #pantallaSobre .sobre-fondo {
     position: absolute;
     inset: 0;
-    background:
-        url("./flores-sobre.png") center / 100% 100% no-repeat,
-        #F8F3E9;
+    background: url("./sobre-cuerpo.png")
+                center / 100% 100% no-repeat;
     z-index: 1;
 }
+#pantallaSobre .sobre-fondo::after {
+    content: "";
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 48%;
+    background: linear-gradient(
+        to bottom,
+        rgba(70, 49, 20, 0.22),
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
 
-/* Tarjeta interior */
+#pantallaSobre .sobre-animado.abriendo .sobre-fondo::after {
+    opacity: 1;
+}
+
+/* CARTA INTERIOR */
 
 #pantallaSobre .carta-interior {
     position: absolute;
@@ -1883,7 +1909,7 @@ body > .visor-fotos img {
     background: #FFFDF7;
     border: 1px solid #B8975A;
     border-radius: 8px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
 
     display: flex;
     flex-direction: column;
@@ -1891,8 +1917,11 @@ body > .visor-fotos img {
     justify-content: center;
     gap: 15px;
 
+    opacity: 0;
     z-index: 2;
-    transition: transform 1.2s ease 0.35s;
+    transform: translateY(25%);
+transition: transform 1.4s ease 0.15s,
+            opacity 0.25s ease 0.1s;
 }
 
 #pantallaSobre .carta-adorno {
@@ -1903,8 +1932,7 @@ body > .visor-fotos img {
 #pantallaSobre .carta-nombres {
     font-family: 'Caveat', cursive;
     font-size: clamp(36px, 10vw, 56px);
-    color: #353D28;
-    line-height: 1.1;
+    color: #536D40;
 }
 
 #pantallaSobre .carta-subtitulo {
@@ -1914,109 +1942,134 @@ body > .visor-fotos img {
 }
 
 #pantallaSobre .carta-fecha {
-    font-family: 'Playfair Display', serif;
     color: #B8975A;
     font-size: 14px;
     letter-spacing: 2px;
 }
 
-/* Solapa triangular */
 
-
-/* SOLAPA SUPERIOR DEL SOBRE */
+/* SOLAPA SUPERIOR */
 
 #pantallaSobre .sobre-solapa {
     position: absolute;
-    inset: 0;
-
-    background: #EDE1CB;
-
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        50% 46%
-    );
-
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48%;
+    background: url("./sobre-solapa.png")
+                center / 100% 100% no-repeat;
     transform-origin: top center;
-    z-index: 5;
     backface-visibility: hidden;
-
-    transition:
-        transform 0.9s ease,
-        z-index 0s linear 0.45s;
+    z-index: 5;
+    transition: transform 0.9s ease;
 }
 
-/* Frente inferior del sobre */
+
+/* NOMBRES EN LA SOLAPA */
+
+#pantallaSobre .sobre-nombres {
+    position: absolute;
+    top: 48%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(32px, 10vw, 48px);
+    font-weight: 700;
+    color: #536D40;
+    line-height: 1.2;
+}
+
+#pantallaSobre .sobre-nombres span {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+#pantallaSobre .sobre-nombres .sobre-fecha {
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #536D40;
+}
 
 
-/* FRENTE DEL SOBRE CON PLIEGUES DORADOS */
+/* FRENTE INFERIOR */
 
 #pantallaSobre .sobre-frente {
     position: absolute;
     inset: 0;
-
-    background: #F5EDDE;
-
-    clip-path: polygon(
-        0 38%,
-        50% 57%,
-        100% 38%,
-        100% 100%,
-        0 100%
-    );
-
+    background: transparent;
     z-index: 4;
     pointer-events: none;
 }
 
-/* Sello verde oliva */
+
+
+/* SELLO DE LACRE */
 
 #pantallaSobre .sobre-sello {
     position: absolute;
-    top: 44%;
+    top: 46%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #536D40, #2E3B24);
-    border: 3px double #B8975A;
-    color: #E9D5A7;
+    width: 150px;
+    height: 150px;
+    background: url("./sobre-sello.png")
+                center / contain no-repeat;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    filter: hue-rotate(35deg) saturate(0.8) brightness(0.85);
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     font-family: 'Caveat', cursive;
-    font-size: 30px;
+    font-size: 36px;
+    color: #FFF5D6;
+
     z-index: 6;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
     transition: opacity 0.3s ease;
 }
 
+
+/* INDICACIÓN INFERIOR */
+
+
 #pantallaSobre .sobre-indicacion {
     position: absolute;
-    bottom: 7%;
-    left: 10%;
-    width: 80%;
+    bottom: 28%;
+    left: 15%;
+    width: 70%;
     color: #536D40;
     font-family: 'Playfair Display', serif;
-    font-size: 13px;
+    font-size: 18px;
+    font-weight: 500;
     font-style: italic;
+    line-height: 1.5;
     text-align: center;
     z-index: 6;
     transition: opacity 0.3s ease;
 }
 
-/* Animación al abrir */
+
+/* ANIMACIÓN DE APERTURA */
 
 #pantallaSobre .sobre-animado.abriendo .sobre-solapa {
     transform: rotateX(180deg);
-    z-index: 1;
 }
 
 #pantallaSobre .sobre-animado.abriendo .carta-interior {
-    transform: translateY(-55%);
+    opacity: 1;
+    transform: translateY(-35%);
+    z-index: 3;
 }
 
 #pantallaSobre .sobre-animado.abriendo .sobre-sello,
@@ -2024,264 +2077,20 @@ body > .visor-fotos img {
     opacity: 0;
 }
 
-/* Accesibilidad */
+/* ACCESIBILIDAD */
 
 #pantallaSobre .sobre-animado:focus-visible {
     outline: 3px solid #536D40;
-    outline-offset: 5px;
-}
-
-@media (max-width: 480px) {
-    #pantallaSobre .sobre-animado {
-        width: 94vw;
-        height: 88dvh;
-    }
-
-    #pantallaSobre .sobre-sello {
-        width: 68px;
-        height: 68px;
-    }
+    outline-offset: -3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #pantallaSobre .sobre-animado *,
-    #pantallaSobre .sobre-animado {
+    #pantallaSobre .sobre-animado * {
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
     }
 }
 
-
-/* TARJETA OCULTA MIENTRAS EL SOBRE ESTÁ CERRADO */
-
-#pantallaSobre .carta-interior {
-    opacity: 0;
-    visibility: hidden;
-    transition:
-        transform 1.2s ease 0.35s,
-        opacity 0.3s ease 0.35s,
-        visibility 0s linear 0.35s;
-}
-
-/* MOSTRAR LA TARJETA CUANDO SE ABRE */
-
-#pantallaSobre .sobre-animado.abriendo .carta-interior {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-55%);
-    z-index: 7;
-}
-
-
-/* ======================================
-   SOBRE VERDE OLIVA CON SELLO DORADO
-   ====================================== */
-
-/* Cuerpo del sobre */
-#pantallaSobre .sobre-animado {
-    background: #536D40;
-    border: 2px solid #B8975A;
-}
-
-/* Fondo del sobre */
-#pantallaSobre .sobre-fondo {
-    background: #536D40;
-}
-
-/* Solapa superior */
-#pantallaSobre .sobre-solapa {
-    background: #60784C;
-}
-
-/* Frente inferior */
-#pantallaSobre .sobre-frente {
-    background: #536D40;
-}
-
-/* Sello dorado */
-#pantallaSobre .sobre-sello {
-    background: radial-gradient(
-        circle,
-        #D8BC80 0%,
-        #B8975A 65%,
-        #92713E 100%
-    );
-
-    border: 3px double #F5E8C8;
-    color: #353D28;
-
-    box-shadow:
-        0 4px 12px rgba(0,0,0,0.25),
-        inset 0 0 8px rgba(255,255,255,0.25);
-}
-
-/* Texto inferior */
-#pantallaSobre .sobre-indicacion {
-    color: #F5E8C8;
-}
-
-
-/* CONTORNOS DORADOS DEL SOBRE */
-
-#pantallaSobre .sobre-solapa {
-    filter: drop-shadow(0 2px 1px #B8975A);
-}
-
-#pantallaSobre .sobre-frente {
-    filter: drop-shadow(0 -2px 1px #B8975A);
-}
-
-/* Un detalle decorativo en la parte inferior */
-#pantallaSobre .sobre-animado::after {
-    content: "TATIANA & JUAN · 13.02.2027";
-    position: absolute;
-    bottom: 17%;
-    left: 5%;
-    width: 90%;
-    text-align: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #E8D4A4;
-    z-index: 6;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-/* Ocultar decoración durante la apertura */
-#pantallaSobre .sobre-animado.abriendo::after {
-    opacity: 0;
-}
-
-
-/* ACABADO DEL SOBRE VERDE OLIVA */
-
-/* Sello dorado más elegante */
-#pantallaSobre .sobre-sello {
-    width: 82px;
-    height: 82px;
-    font-size: 34px;
-    background: radial-gradient(
-        circle at 35% 30%,
-        #E8D4A4,
-        #B8975A 65%,
-        #8F6D38
-    );
-    border: 3px double #F5E8C8;
-    box-shadow:
-        0 5px 14px rgba(0,0,0,0.28),
-        inset 0 2px 5px rgba(255,255,255,0.3);
-}
-
-/* Línea dorada en la solapa */
-#pantallaSobre .sobre-solapa {
-    filter: drop-shadow(0 3px 1px #B8975A);
-}
-
-/* Línea dorada en el frente */
-#pantallaSobre .sobre-frente {
-    filter: drop-shadow(0 -3px 1px #B8975A);
-}
-
-@media (max-width: 480px) {
-    #pantallaSobre .sobre-sello {
-        width: 72px;
-        height: 72px;
-        font-size: 30px;
-    }
-}
-
-
-/* =====================================
-   DETALLES DORADOS DEL SOBRE
-   ===================================== */
-
-/* Líneas de los pliegues */
-#pantallaSobre .sobre-animado::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 6;
-    pointer-events: none;
-
-    background:
-        linear-gradient(
-            34deg,
-            transparent 49.7%,
-            #B8975A 50%,
-            transparent 50.3%
-        ) left bottom / 50% 48% no-repeat,
-
-        linear-gradient(
-            -34deg,
-            transparent 49.7%,
-            #B8975A 50%,
-            transparent 50.3%
-        ) right bottom / 50% 48% no-repeat;
-}
-
-/* Desaparecen al abrir el sobre */
-#pantallaSobre .sobre-animado.abriendo::before {
-    opacity: 0;
-}
-
-
-/* =====================================
-   DECORACIÓN FLORAL DEL SOBRE
-   ===================================== */
-
-
-/* ======================================
-   SOBRE MINIMALISTA VERDE OLIVA
-   SIN FLORES
-   ====================================== */
-
-/* Cuerpo del sobre */
-#pantallaSobre .sobre-animado {
-    background: #536D40;
-    border: 2px solid #B8975A;
-}
-
-/* Parte trasera */
-#pantallaSobre .sobre-fondo {
-    background: #536D40;
-    background-image: none;
-}
-
-/* Solapa superior */
-#pantallaSobre .sobre-solapa {
-    background: #60784C;
-    background-image: none;
-}
-
-/* Parte delantera */
-#pantallaSobre .sobre-frente {
-    background: #536D40;
-    background-image: none;
-}
-
-/* Sello dorado */
-#pantallaSobre .sobre-sello {
-    background: radial-gradient(
-        circle at 35% 30%,
-        #E8D4A4,
-        #B8975A 65%,
-        #8F6D38
-    );
-    border: 3px double #F5E8C8;
-    color: #353D28;
-}
-
-/* Texto inferior */
-#pantallaSobre .sobre-indicacion {
-    color: #F5E8C8;
-}
-
-
-/* QUITAR LÍNEAS DORADAS INFERIORES */
-
-#pantallaSobre .sobre-animado::before {
-    content: none;
-}
 
 
 /* VISOR DE FOTOGRAFÍAS - AJUSTE MÓVIL */

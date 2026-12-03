@@ -10,11 +10,11 @@ const mapaFiesta = "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d4383.40
 
 
 
-function mostrarInvitacion() {
-    console.log("Se hizo clic en la portada");
 
+function mostrarInvitacion() {
     const portada = document.getElementById('pantallaSobre');
     const invitacion = document.getElementById('tarjetaInvitacion');
+    const sobre = document.getElementById('sobreCerrado');
     const musica = document.getElementById('musicaBoda');
     const icono = document.getElementById('iconoMusica');
 
@@ -23,16 +23,20 @@ function mostrarInvitacion() {
         return;
     }
 
-    // Ocultar la portada
-    portada.style.display = 'none';
+    // Evitar que se abra dos veces
+    if (sobre && sobre.classList.contains('abriendo')) {
+        return;
+    }
 
-    // Mostrar la invitación
-    invitacion.style.display = 'block';
+    // Activar la animación del sobre
+    if (sobre) {
+        sobre.classList.add('abriendo');
+        sobre.disabled = true;
+    }
 
-    // Volver al inicio de la página
-    window.scrollTo(0, 0);
+    console.log("Animación del sobre iniciada");
 
-    // Iniciar la música
+    // Iniciar la música al tocar el sobre
     if (musica) {
         musica.volume = 1.0;
 
@@ -47,11 +51,28 @@ function mostrarInvitacion() {
                     icono.classList.remove('pausado');
                 }
             }).catch(error => {
-                console.log("El navegador bloqueó la reproducción:", error);
+                console.log("Error de reproducción:", error);
             });
         }
     }
+
+    // Esperar a que termine la animación
+    const tiempoAnimacion = sobre
+        ? (window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches ? 50 : 2200)
+        : 0;
+
+    setTimeout(() => {
+        portada.style.display = 'none';
+        invitacion.style.display = 'block';
+
+        window.scrollTo(0, 0);
+
+        console.log("Invitación abierta correctamente");
+    }, tiempoAnimacion);
 }
+
 
 
 //     // Inicia la animación del sobre
@@ -99,7 +120,7 @@ function abrirMapa(tipo) {
     if (tipo === 'Iglesia') {
         titulo.innerText = " Parroquia San Blas - Loma Pytã";
         iframe.src = mapaIglesia;
-    } else if (tipo === 'Fiesta') {
+    } else if (tipo === 'Recepción') {
         titulo.innerText = "🥂 Quincho Concordia";
         iframe.src = mapaFiesta;
     }
